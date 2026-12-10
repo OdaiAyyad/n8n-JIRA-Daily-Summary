@@ -1,0 +1,5 @@
+.env
+backups/
+
+tests/.work/
+__pycache__/

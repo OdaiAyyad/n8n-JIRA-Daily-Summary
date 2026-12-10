@@ -1,0 +1,28 @@
+# Throwaway test stack: real n8n, a fake Jira and a local mail catcher.
+name: jira-summary-test
+
+services:
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:3.5.6
+    ports:
+      - "127.0.0.1:5679:5678"
+    environment:
+      - TZ=Asia/Amman
+      - GENERIC_TIMEZONE=Asia/Amman
+      - N8N_ENCRYPTION_KEY=test-only-key
+      - N8N_DIAGNOSTICS_ENABLED=false
+    volumes:
+      - ./.work:/work:ro
+
+  fakejira:
+    image: python:3.12-alpine
+    command: python /app/fake_jira.py
+    ports:
+      - "127.0.0.1:8099:8080"
+    volumes:
+      - ./fake_jira.py:/app/fake_jira.py:ro
+
+  mailpit:
+    image: axllent/mailpit:latest
+    ports:
+      - "127.0.0.1:8025:8025"
